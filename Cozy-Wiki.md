@@ -10,7 +10,7 @@ https://docs.google.com/document/d/14SYkAEqYhgZmGCQBuUPtJFO8ZnaRMjY-mLqA42ufWHU/
 
 ## 3. Change Log
 
-[Change Log](https://docs.google.com/document/d/1zdTJFq294dYcr9dUOdOnD4Fx4tFR5DvIc9H20VWuZd8/edit#)
+Initial Version Authored by Ruichen Zhang (Jan 30, 2022)
 
 ## 4. Requirement
 
