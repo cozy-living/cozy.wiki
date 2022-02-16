@@ -29,36 +29,30 @@ As an administrator user (i.e. property management company), the user needs to m
 ## 6. User Story
 
 There are two types of users:
-Resident
-Administrator (Property Management Company, PMC)
+1. Resident
+2. Administrator (Property Management Company, PMC)
 
 As a resident:
-A user can browse the dashboard (on homepage) to see the latest announcements posted by PMC (P0)
-A user can create, edit and delete their post in the public discussion board, and view others and their posts. A user can reply to public posts. (P0) 
-A user can follow a chat thread (private, only visible to post author and admins) (P0)
-3.1 Option 1: Requirement 2 and 3 merged into one general feature
-3.2 Option 2: Message system (WebSocket)
-A user can book a service for a certain event type on the calendar (P0, complicated)
-4.1 Option 1: 2 tabs, book common room vs others
-4.2 Option 2: all types of services use the same logic - frontend shows calendar, user sees and picks from available time slot, backend grabs info and marks the time as booked
-Simplified: can only book for now, may add cancel/edit order later
--> book by day, not detailed time slot
--> 2 options (day, service) (pass to backend: which user, which day, which service)
--> do not consider time conflict for now
--> hardcode type of services
-4.3 Users should be able to see their past reservations (status: under review/approved/…) (P1, not necessary)
-A user can make payments to PMC (P0)
-5.1 user profile page (P1)
-5.2 display monthly statement (i.e. money user needs to pay to PMC) on user profile page (PMC can optionally modify the amount of monthly payment)
--> only display a number (book a service: number += x)
-5.3 real payment (i.e. Stripe API) (P2)
+1. A user can browse the dashboard (on homepage) to see the latest announcements posted by PMC (P0)
+2. A user can create, edit and delete their post in the public discussion board, and view others and their posts. A user can reply to public posts. (P0) 
+3. A user can follow a chat thread (private, only visible to post author and admins) (P0)
+* 3.1 Option 1: Requirement 2 and 3 merged into one general feature
+* 3.2 Option 2: Message system (WebSocket)
+4. A user can book a service for a certain event type on the calendar (P0, complicated)
+* 4.1 Option 1: 2 tabs, book common room vs others
+* 4.2 Option 2: all types of services use the same logic - frontend shows calendar, user sees and picks from available time slot, backend grabs info and marks the time as booked (Simplified: can only book for now, may add cancel/edit order later)
+* 4.3 Users should be able to see their past reservations (status: under review/approved/…) (P1, not necessary)
+5. A user can make payments to PMC (P0)
+* 5.1 user profile page (P1)
+* 5.2 display monthly statement (i.e. money user needs to pay to PMC) on user profile page (PMC can optionally modify the amount of monthly payment)
+* 5.3 real payment (i.e. Stripe API) (P2)
 
 As an administrator:
-An administrator can publish upcoming events on the dashboard. (P0)
-For Option 1 in Feature 2, an administrator can reply to a resident’s post (both public and private posts). (P0)
-An administrator can view the scheduled services requested by residents. (P0)
-3.1 (can be in user profile) view all requests, and should be able to modify a resident’s request status (status: under review/approved/…) (P1, at least can see the request, completed: deleted)
-3.2 should be able to upload and modify available time slots for different services- facilities - we can hardcode it, provide available room No. (201, 202, 203) (P1)
+1. An administrator can publish upcoming events on the dashboard. (P0)
+2. For Option 1 in Feature 2, an administrator can reply to a resident’s post (both public and private posts). (P0)
+3. An administrator can view the scheduled services requested by residents. (P0)
+* 3.1 (can be in user profile) view all requests, and should be able to modify a resident’s request status (status: under review/approved/…) (P1, at least can see the request, completed: deleted)
+* 3.2 should be able to upload and modify available time slots for different services- facilities - we can hardcode it, provide available room No. (201, 202, 203) (P1)
 
 ## 7. Features
 
@@ -67,15 +61,15 @@ An administrator can view the scheduled services requested by residents. (P0)
 ## 8. User Journey
 
 UI & Frontend Component Discussion (1/30): 
-1.Logo
-2.HomePage (dashboards, customized navbar buttons for admin/resident),
+1. Logo
+2. HomePage (dashboards, customized navbar buttons for admin/resident),
 admin: Posts, CreateAnnouncement, ViewService (CreateService)
 resident: Posts (filter, create, edit, delete post, reply a post),Payment
-3.Service (ReserveService, ViewAllPastReservations)
-4.DiscussBoard (posts + chat threads), 
-5.Signup, Login,
-6.Confirmation Window Popup,
-7.MakePayment Window Popup
+3. Service (ReserveService, ViewAllPastReservations)
+4. DiscussBoard (posts + chat threads), 
+5. Signup, Login,
+6. Confirmation Window Popup,
+7. MakePayment Window Popup
 
 UI Prototypes:
 https://miro.com/app/board/uXjVOP9PE1Y=/
@@ -92,17 +86,17 @@ https://app.diagrams.net/#G1cGTd0oRyGkhQOIIeLI4RYASQOdp0Cfl6
 
 ## 9. Proposed Tech Stack
 
-1.Frontend: React.js, Ant Design
-2.Backend: Spring Boot
-3.Database: MySQL
-4.Deployment: Frontend and backend deployed separately on AWS
+1. Frontend: React.js, Ant Design
+2. Backend: Spring Boot
+3. Database: MySQL
+4. Deployment: Frontend and backend deployed separately on AWS
 
 ## 10. Prospect
 
 P2 features to be considered after implementing all P0 and P1 features:
 1. Product-level:
-Payment - e.g. integrate with Stripe APIs for real payment
-Search by user/post/etc.
+* Payment - e.g. integrate with Stripe APIs for real payment
+* Search by user/post/etc.
 2. Technically:
-Pagination/Infinite roll
-Realtime in-app notification (e.g. order being processed, order complete)
+* Pagination/Infinite roll
+* Realtime in-app notification (e.g. order being processed, order complete)
